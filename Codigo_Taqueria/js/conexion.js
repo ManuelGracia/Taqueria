@@ -1,17 +1,17 @@
 const Sequelize = require('sequelize');
 
-/* const sequelize = new Sequelize('taqueria', 'avnadmin', '', {
+/* const sequelize = new Sequelize('', '', '', {
   host: '',
   dialect: 'postgres',
-  port: 24980,
+  port: ,
 }); */
 
 const sequelize = new Sequelize({
-  database: "taqueria",
-  username: "avnadmin",
-  password: "#",
+  database: "",
+  username: "",
+  password: "",
   host: "",
-  port: 24980,
+  port: "",
   dialect: "postgres",
   dialectOptions: {
     ssl: {
