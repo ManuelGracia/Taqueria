@@ -2,7 +2,7 @@ const Sequelize = require('sequelize');
 
 /* const sequelize = new Sequelize('', '', '', {
   host: '',
-  dialect: 'postgres',
+  dialect: '',
   port: ,
 }); */
 
@@ -12,7 +12,7 @@ const sequelize = new Sequelize({
   password: "",
   host: "",
   port: "",
-  dialect: "postgres",
+  dialect: "",
   dialectOptions: {
     ssl: {
       require: true,
