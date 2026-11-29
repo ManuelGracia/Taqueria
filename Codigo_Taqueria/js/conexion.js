@@ -1,17 +1,17 @@
 const Sequelize = require('sequelize');
 
-/* const sequelize = new Sequelize('taqueria', 'avnadmin', 'AVNS_0rr7xLZ05gc5rHXHjYk', {
-  host: 'pg-gracia-pg-jmgc.b.aivencloud.com',
+/* const sequelize = new Sequelize('taqueria', 'avnadmin', 'AVNS_NLQWOQjbAVv0aRfSTmb', {
+  host: 'pg-taqueria-taqueria.k.aivencloud.com',
   dialect: 'postgres',
-  port: 24980,
+  port: 19999,
 }); */
 
 const sequelize = new Sequelize({
   database: "taqueria",
   username: "avnadmin",
-  password: "AVNS_0rr7xLZ05gc5rHXHjYk",
-  host: "pg-gracia-pg-jmgc.b.aivencloud.com",
-  port: 24980,
+  password: "AVNS_NLQWOQjbAVv0aRfSTmb",
+  host: "pg-taqueria-taqueria.k.aivencloud.com",
+  port: 19999,
   dialect: "postgres",
   dialectOptions: {
     ssl: {
