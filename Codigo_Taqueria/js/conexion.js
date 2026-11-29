@@ -9,7 +9,7 @@ const Sequelize = require('sequelize');
 const sequelize = new Sequelize({
   database: "taqueria",
   username: "avnadmin",
-  password: "AVNS_0rr7xLZ05gc5rHXHjYk",
+  password: "#",
   host: "pg-gracia-pg-jmgc.b.aivencloud.com",
   port: 24980,
   dialect: "postgres",
