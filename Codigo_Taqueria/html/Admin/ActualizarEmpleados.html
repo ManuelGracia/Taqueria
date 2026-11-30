@@ -13,7 +13,7 @@
     <form class="admin-empleados-form" action="#" method="post">
       
       <label for="id_empleado" class="admin-empleados-label">ID</label>
-      <input type="text" name="id" id="id_empleado" class="admin-empleados-input" disabled />
+      <input type="text" name="id" id="id_empleado" class="admin-empleados-input" readonly />
 
       <label for="nombre" class="admin-empleados-label">Nombres</label>
       <input type="text" id="nombre" name="nombre" class="admin-empleados-input" required />
@@ -25,10 +25,10 @@
       <input type="text" id="ap_materno" name="ap_materno" class="admin-empleados-input" required />
 
       <label for="correo" class="admin-empleados-label">Correo</label>
-      <input type="text" id="correo" name="correo" class="admin-empleados-input" required />
+      <input type="email" id="correo" name="correo" class="admin-empleados-input" required />
 
       <label for="contraseña" class="admin-empleados-label">Contraseña</label>
-      <input type="text" id="contraseña" name="contraseña" class="admin-empleados-input" disabled />
+      <input type="password" id="contraseña" name="contraseña" class="admin-empleados-input" disabled />
 
       <label for="rol" class="admin-empleados-label">Rol</label>
       <input type="text" id="rol" name="rol" class="admin-empleados-input" required />
@@ -42,52 +42,33 @@
   <script>
     const formulario = document.querySelector('.admin-empleados-form');
 
-    // Función para llenar formulario con datos recibidos
     function llenarFormulario(datos) {
       document.getElementById('nombre').value = datos.nombres || '';
       document.getElementById('ap_paterno').value = datos.ap_paterno || '';
       document.getElementById('ap_materno').value = datos.ap_materno || '';
       document.getElementById('correo').value = datos.correo || '';
-      document.getElementById('contraseña').value = datos.contraseña || '';
       document.getElementById('rol').value = datos.rol || '';
     }
-
-    // Cuando se pierde el foco del input ID, traemos los datos
-    document.getElementById('id_empleado').addEventListener('blur', async () => {
-      const id = document.getElementById('id_empleado').value.trim();
-      if (!id) return; // no hacemos nada si está vacío
-
-      try {
-        const response = await fetch(`/usuario/${id}`);
-        if (response.ok) {
-          const data = await response.json();
-          llenarFormulario(data);
-        } else {
-          alert('Usuario no encontrado');
-          formulario.reset();
-        }
-      } catch (error) {
-        console.error('Error al obtener usuario:', error);
-        alert('Error al conectar con el servidor');
-      }
-    });
 
     formulario.addEventListener('submit', async (e) => {
       e.preventDefault();
 
       const id = document.getElementById('id_empleado').value;
+      if (!id) {
+        alert('No se encontró el ID del empleado');
+        return;
+      }
 
       const datos = {
-        nombres: document.getElementById('nombre').value,
-        ap_paterno: document.getElementById('ap_paterno').value,
-        ap_materno: document.getElementById('ap_materno').value,
-        correo: document.getElementById('correo').value,
-        contraseña: document.getElementById('contraseña').value,
-        rol: document.getElementById('rol').value,
+        nombres: document.getElementById('nombre').value.trim(),
+        ap_paterno: document.getElementById('ap_paterno').value.trim(),
+        ap_materno: document.getElementById('ap_materno').value.trim(),
+        correo: document.getElementById('correo').value.trim(),
+        rol: document.getElementById('rol').value.trim(),
       };
 
       try {
-        const response = await fetch(`/usuario/${id}`, {
+        const response = await fetch(`/usuario/${encodeURIComponent(id)}`, {
           method: 'PUT',
           headers: {
             'Content-Type': 'application/json'
@@ -97,7 +78,7 @@
 
         if (response.ok) {
           alert('Empleado actualizado correctamente');
-          formulario.reset();
+          window.location.href = 'MostrarEmpleados.html';
         } else {
           const errorText = await response.text();
           alert('Error al actualizar empleado: ' + errorText);
@@ -108,39 +89,32 @@
       }
     });
 
-    // Botón Cancelar: limpiar formulario
     document.getElementById('btn-cancelar').addEventListener('click', () => {
-      formulario.reset();
+      window.location.href = 'MostrarEmpleados.html';
     });
 
-    document.addEventListener('DOMContentLoaded', async () => {
-      // Obtener el id de la URL
+    async function cargarEmpleado() {
       const params = new URLSearchParams(window.location.search);
-      const id = params.get('id');
+      const id = params.get('id') || localStorage.getItem('id_empleado');
       if (!id) {
         alert('No se encontró el ID del empleado');
         return;
       }
 
       try {
-        // Pedir los datos al backend
-        const response = await fetch(`/usuario/${id}`);
+        const response = await fetch(`/usuario/${encodeURIComponent(id)}`);
         if (!response.ok) throw new Error('No se pudo obtener el empleado');
         const empleado = await response.json();
 
-        // Rellena los campos del formulario
-        document.getElementById('id_empleado').value = empleado.id_usuario || ''; 
-        document.getElementById('nombre').value = empleado.nombres || '';
-        document.getElementById('ap_paterno').value = empleado.ap_paterno || '';
-        document.getElementById('ap_materno').value = empleado.ap_materno || '';
-        document.getElementById('correo').value = empleado.correo || '';
-        document.getElementById('contraseña').value = empleado.contraseña || '';
-        document.getElementById('rol').value = empleado.rol || '';
-        // Si tienes más campos, agrégalos aquí
+        document.getElementById('id_empleado').value = empleado.id_usuario || id;
+        llenarFormulario(empleado);
       } catch (error) {
+        console.error('Error al cargar el empleado:', error);
         alert('Error al cargar los datos del empleado');
       }
-    });
+    }
+
+    document.addEventListener('DOMContentLoaded', cargarEmpleado);
   </script>
 </body>
 </html>
